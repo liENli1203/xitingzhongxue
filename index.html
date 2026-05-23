@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>江苏省西亭高级中学 — 国家级示范高中 · 江苏省四星级普通高中</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --primary: #8B1A1A;
+    --primary-light: #B22222;
+    --gold: #C5A55A;
+    --gold-light: #D4B96A;
+    --bg-light: #F5F0EB;
+    --text: #2C2C2C;
+    --text-light: #666;
+    --white: #FFFFFF;
+    --shadow: 0 4px 20px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 40px rgba(0,0,0,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ===== Navbar ===== */
+  .navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    transition: all 0.3s ease;
+  }
+  .navbar.scrolled { box-shadow: var(--shadow); }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px 0 8px;
+    height: 72px;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-logo-icon img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+  .nav-logo-text {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 32px;
+    align-items: center;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 500;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+    transition: all 0.25s;
+  }
+  .nav-links a:hover { color: var(--primary); border-bottom-color: var(--primary); }
+
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 26px; height: 2.5px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  /* ===== Hero ===== */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1a0a0a 0%, #3d1010 40%, #1a0a0a 100%);
+    overflow: hidden;
+  }
+  .hero-bg-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 2px,
+      rgba(255,255,255,0.3) 2px,
+      rgba(255,255,255,0.3) 4px
+    );
+  }
+  .hero-visual {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(197,165,90,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: heroPulse 4s ease-in-out infinite;
+  }
+  @keyframes heroPulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+    50% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+  }
+
+  .hero-visual-2 {
+    position: absolute;
+    top: 35%; left: 55%;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(197,165,90,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: heroPulse2 5s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes heroPulse2 {
+    0%, 100% { transform: scale(1); opacity: 0.3; }
+    50% { transform: scale(1.25); opacity: 0.7; }
+  }
+
+  .hero-dots {
+    position: absolute;
+    inset: 0;
+    opacity: 0.07;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.6) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+  .hero-mountain {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 28%;
+    background:
+      linear-gradient(175deg, transparent 38%, rgba(255,255,255,0.03) 38.5%, rgba(255,255,255,0.03) 39%, transparent 39.5%),
+      linear-gradient(185deg, transparent 52%, rgba(255,255,255,0.04) 52.5%, rgba(255,255,255,0.04) 53%, transparent 53.5%),
+      linear-gradient(to top, rgba(0,0,0,0.25) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* ===== Decorative section backgrounds ===== */
+  .section-bg-decor {
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .decor-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.08;
+  }
+  .decor-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(139,26,26,0.06);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 24px;
+  }
+
+  .hero-badges {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+  .hero-badge {
+    display: inline-block;
+    padding: 6px 20px;
+    border: 1px solid rgba(197,165,90,0.5);
+    border-radius: 50px;
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 3px;
+    backdrop-filter: blur(4px);
+  }
+
+  .hero h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(36px, 6vw, 60px);
+    font-weight: 900;
+    color: var(--white);
+    margin-bottom: 16px;
+    letter-spacing: 2px;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(16px, 2vw, 20px);
+    color: rgba(255,255,255,0.7);
+    font-weight: 300;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+
+  .hero-motto {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(20px, 3vw, 28px);
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 40px;
+    letter-spacing: 3px;
+  }
+
+  .hero-btn {
+    display: inline-block;
+    padding: 14px 42px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(197,165,90,0.3);
+  }
+  .hero-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(197,165,90,0.4); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    animation: bounceDown 2s infinite;
+  }
+  .hero-scroll span {
+    display: block;
+    width: 28px; height: 28px;
+    border-right: 2px solid rgba(255,255,255,0.4);
+    border-bottom: 2px solid rgba(255,255,255,0.4);
+    transform: rotate(45deg);
+  }
+  @keyframes bounceDown {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(10px); }
+  }
+
+  /* ===== Section common ===== */
+  .section {
+    padding: 100px 24px;
+  }
+  .section-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+  .section-header .label {
+    display: inline-block;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .section-header h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 12px;
+  }
+  .section-header .divider {
+    width: 48px; height: 3px;
+    background: var(--gold);
+    margin: 0 auto;
+    border-radius: 2px;
+  }
+  .container { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+
+  /* ===== About ===== */
+  .about { background: var(--bg-light); position: relative; }
+  .about::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    pointer-events: none;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .about-image {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+  .about-image img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+  }
+  .about-image .placeholder-img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: linear-gradient(135deg, #c4b5a0 0%, #a89880 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.4);
+    font-size: 18px;
+    letter-spacing: 2px;
+  }
+  .about-image::after {
+    content: '';
+    position: absolute;
+    bottom: -12px; left: 24px; right: -12px;
+    height: 100%;
+    border: 2px solid var(--gold);
+    border-radius: 16px;
+    z-index: -1;
+    opacity: 0.5;
+  }
+
+  .about-text h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 26px;
+    color: var(--primary);
+    margin-bottom: 20px;
+  }
+  .about-text p {
+    color: var(--text-light);
+    margin-bottom: 14px;
+    font-size: 15px;
+  }
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .stat-item {
+    text-align: center;
+    padding: 20px 12px;
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+  }
+  .stat-num {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--primary);
+  }
+  .stat-label {
+    font-size: 13px;
+    color: var(--text-light);
+    margin-top: 4px;
+  }
+
+  /* ===== History Timeline ===== */
+  .history { background: var(--white); }
+
+  .timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, var(--gold), var(--gold), transparent);
+  }
+
+  .timeline-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 36px;
+    position: relative;
+  }
+  .timeline-item:nth-child(odd) { flex-direction: row; }
+  .timeline-item:nth-child(even) { flex-direction: row-reverse; }
+
+  .timeline-dot {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px; height: 14px;
+    background: var(--gold);
+    border-radius: 50%;
+    border: 3px solid var(--white);
+    box-shadow: 0 0 0 3px var(--gold);
+    z-index: 2;
+  }
+  .timeline-content {
+    width: 44%;
+    padding: 20px 24px;
+    background: var(--bg-light);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+  }
+  .timeline-content .year {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+  .timeline-content p {
+    color: var(--text-light);
+    font-size: 14px;
+  }
+
+  /* ===== Features ===== */
+  .features { background: var(--bg-light); position: relative; }
+  .features::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    pointer-events: none;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .feature-card {
+    padding: 40px 28px;
+    background: var(--white);
+    border-radius: 14px;
+    border: 1px solid rgba(0,0,0,0.06);
+    text-align: center;
+    transition: all 0.35s;
+    position: relative;
+  }
+  .feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: transparent;
+  }
+  .feature-icon {
+    width: 64px; height: 64px;
+    margin: 0 auto 22px;
+    background: linear-gradient(135deg, rgba(139,26,26,0.08), rgba(139,26,26,0.02));
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+  }
+  .feature-card h4 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+  .feature-card p { color: var(--text-light); font-size: 14px; }
+
+  /* ===== Achievements ===== */
+  .achievements { background: var(--white); }
+
+  .achi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .achi-card {
+    background: var(--bg-light);
+    border-radius: 14px;
+    padding: 28px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    transition: all 0.3s;
+    border-left: 4px solid transparent;
+  }
+  .achi-card:hover {
+    box-shadow: var(--shadow-lg);
+    border-left-color: var(--gold);
+  }
+  .achi-icon {
+    flex-shrink: 0;
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    color: white;
+  }
+  .achi-card h4 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+  .achi-card p { color: var(--text-light); font-size: 13px; }
+
+  /* ===== Campus ===== */
+  .campus { background: var(--bg-light); position: relative; }
+  .campus::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    pointer-events: none;
+  }
+
+  .campus-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .campus-item {
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 4/3;
+    cursor: pointer;
+    background: linear-gradient(135deg, #d5c9b5, #bfa98a);
+  }
+  .campus-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+  }
+  .campus-item .fallback {
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 2px;
+    font-weight: 500;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .campus-item:hover img { transform: scale(1.08); }
+  .campus-item .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 50%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.35s;
+    z-index: 2;
+  }
+  .campus-item:hover .overlay { opacity: 1; }
+  .campus-item .overlay span {
+    color: white;
+    font-weight: 600;
+    font-size: 16px;
+    text-align: center;
+  }
+
+  .campus-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  .campus-item:nth-child(1) { background: linear-gradient(135deg, #c9b99a, #a89070); }
+
+  /* ===== Culture ===== */
+  .culture { background: var(--white); }
+
+  .culture-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .culture-card {
+    padding: 36px 32px;
+    border-radius: 14px;
+    background: var(--bg-light);
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+  .culture-card h4 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    color: var(--primary);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .culture-card h4 .ico { font-size: 24px; }
+  .culture-card p { color: var(--text-light); font-size: 15px; line-height: 1.8; }
+
+  /* ===== News ===== */
+  .news { background: var(--white); }
+
+  .news-list {
+    display: grid;
+    gap: 16px;
+  }
+  .news-item {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    background: var(--bg-light);
+    padding: 24px 28px;
+    border-radius: 12px;
+    transition: all 0.3s;
+    text-decoration: none;
+    color: inherit;
+  }
+  .news-item:hover { box-shadow: var(--shadow-lg); transform: translateX(4px); }
+  .news-date {
+    flex-shrink: 0;
+    text-align: center;
+    width: 68px;
+  }
+  .news-date .day {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 30px;
+    font-weight: 900;
+    color: var(--primary);
+    line-height: 1;
+  }
+  .news-date .month {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 2px;
+  }
+  .news-body h4 { font-size: 17px; margin-bottom: 4px; }
+  .news-body p { color: var(--text-light); font-size: 14px; }
+  .news-arrow {
+    color: var(--gold);
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  /* ===== Footer ===== */
+  .footer {
+    background: #1a0a0a;
+    color: rgba(255,255,255,0.7);
+    padding: 64px 24px 32px;
+  }
+  .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+  .footer-brand h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .footer-brand p { font-size: 14px; line-height: 2; }
+  .footer-col h4 {
+    font-size: 15px;
+    color: var(--white);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 8px; }
+  .footer-col ul a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+  .footer-col ul a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 24px;
+    text-align: center;
+    font-size: 13px;
+  }
+
+  /* ===== Back to top ===== */
+  .back-top {
+    position: fixed;
+    bottom: 36px; right: 36px;
+    width: 48px; height: 48px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s;
+    box-shadow: var(--shadow);
+    z-index: 999;
+  }
+  .back-top.visible { opacity: 1; pointer-events: auto; }
+  .back-top:hover { background: var(--primary-light); transform: translateY(-3px); }
+
+  /* ===== Splash Modal ===== */
+  .splash-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.4s ease;
+  }
+  .splash-overlay.closing {
+    animation: fadeOut 0.4s ease forwards;
+  }
+  .splash-overlay.closing .splash-card {
+    animation: splashOut 0.4s ease forwards;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+
+  .splash-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 56px 48px 44px;
+    text-align: center;
+    max-width: 520px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    position: relative;
+    animation: splashIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow: hidden;
+  }
+  @keyframes splashIn {
+    from { transform: translateY(40px) scale(0.92); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+  }
+  @keyframes splashOut {
+    from { transform: translateY(0) scale(1); opacity: 1; }
+    to { transform: translateY(-30px) scale(0.94); opacity: 0; }
+  }
+
+  .splash-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--primary), var(--gold), var(--primary-light));
+  }
+  .splash-card .splash-icon {
+    width: 80px; height: 80px;
+    margin: 0 auto 24px;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(139,26,26,0.3);
+  }
+  .splash-card h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 30px;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+  .splash-card .splash-sub {
+    color: var(--text-light);
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+  .splash-card .splash-motto {
+    display: inline-block;
+    padding: 4px 20px;
+    background: linear-gradient(135deg, rgba(197,165,90,0.12), rgba(197,165,90,0.04));
+    border-radius: 50px;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 28px;
+  }
+  .splash-card .splash-btn {
+    display: inline-block;
+    padding: 12px 40px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 16px rgba(139,26,26,0.25);
+  }
+  .splash-card .splash-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(139,26,26,0.35);
+  }
+
+  /* ===== Enrollment Section ===== */
+  .enroll {
+    background: linear-gradient(135deg, var(--primary) 0%, #5a1010 100%);
+    color: white;
+    padding: 80px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .enroll::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 3px, rgba(255,255,255,0.3) 3px, rgba(255,255,255,0.3) 6px);
+  }
+  .enroll-glow {
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(197,165,90,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+
+  .enroll-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .enroll-content h2 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+  }
+  .enroll-content .enroll-subtitle {
+    font-size: 17px;
+    opacity: 0.8;
+    margin-bottom: 40px;
+    font-weight: 300;
+    letter-spacing: 1px;
+  }
+
+  .enroll-features {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+  .enroll-feature {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    padding: 28px 24px;
+    flex: 1;
+    min-width: 200px;
+    max-width: 240px;
+    text-align: center;
+    backdrop-filter: blur(4px);
+    transition: all 0.3s;
+  }
+  .enroll-feature:hover {
+    background: rgba(255,255,255,0.14);
+    transform: translateY(-3px);
+    border-color: rgba(255,255,255,0.25);
+  }
+  .enroll-feature .ef-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+  }
+  .enroll-feature h4 {
+    font-size: 16px;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .enroll-feature p {
+    font-size: 13px;
+    opacity: 0.7;
+  }
+
+  .enroll-contact {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    flex-wrap: wrap;
+    font-size: 15px;
+    opacity: 0.85;
+  }
+  .enroll-contact span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 960px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    .achi-grid { grid-template-columns: 1fr; }
+    .campus-grid { grid-template-columns: 1fr 1fr; }
+    .campus-item:nth-child(1) { grid-column: span 1; grid-row: span 1; }
+    .culture-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .about-stats { grid-template-columns: repeat(2, 1fr); }
+    .timeline::before { left: 24px; }
+    .timeline-item,
+    .timeline-item:nth-child(even) { flex-direction: row; padding-left: 56px; }
+    .timeline-dot { left: 24px; }
+    .timeline-content { width: 100%; }
+  }
+
+  @media (max-width: 640px) {
+    .hero-badges { flex-direction: column; align-items: center; gap: 8px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .campus-grid { grid-template-columns: 1fr; }
+    .achievements { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .stat-num { font-size: 24px; }
+
+    .nav-links {
+      position: fixed;
+      top: 72px; left: 0; right: 0;
+      background: white;
+      flex-direction: column;
+      padding: 24px;
+      gap: 16px;
+      box-shadow: var(--shadow-lg);
+      display: none;
+    }
+    .nav-links.open { display: flex; }
+    .nav-toggle { display: flex; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Splash Modal -->
+<div class="splash-overlay" id="splashOverlay">
+  <div class="splash-card">
+    <div class="splash-icon"><img src="images/logo.jpg" alt="校徽" style="width:100%;height:100%;object-fit:cover;border-radius:16px;"></div>
+    <h2>欢迎来到</h2>
+    <div class="splash-motto">江苏省西亭高级中学</div>
+    <p class="splash-sub">国家级示范高中 · 江苏省四星级普通高中</p>
+    <button class="splash-btn" id="splashClose">进 入 校 园</button>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon"><img src="images/logo.jpg" alt="校徽"></div>
+      <span class="nav-logo-text">江苏省西亭高级中学</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">首页</a></li>
+      <li><a href="#about">学校概况</a></li>
+      <li><a href="#history">历史沿革</a></li>
+      <li><a href="#features">办学特色</a></li>
+      <li><a href="#culture">敦睦文化</a></li>
+      <li><a href="#achievements">办学成果</a></li>
+      <li><a href="#campus">校园风光</a></li>
+      <li><a href="#news">校园动态</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-visual"></div>
+  <div class="hero-visual-2"></div>
+  <div class="hero-mountain"></div>
+  <div class="hero-content">
+    <div class="hero-badges">
+      <span class="hero-badge">国家级示范高中</span>
+      <span class="hero-badge">江苏省四星级高中</span>
+      <span class="hero-badge">江苏省重点中学</span>
+    </div>
+    <h1>江苏省西亭高级中学</h1>
+    <p class="hero-subtitle">一切为了学生 &nbsp; 一切为了未来</p>
+    <p class="hero-motto">敦 睦</p>
+    <a href="#about" class="hero-btn">走进亭中</a>
+  </div>
+  <div class="hero-scroll"><span></span></div>
+</section>
+
+<!-- About -->
+<section class="section about" id="about" style="position:relative;overflow:hidden;">
+  <div class="section-bg-decor" style="inset:0;">
+    <div class="decor-blob" style="width:500px;height:500px;background:#C5A55A;top:-150px;right:-100px;"></div>
+    <div class="decor-blob" style="width:400px;height:400px;background:#8B1A1A;bottom:-100px;left:-120px;"></div>
+    <div class="decor-circle" style="width:200px;height:200px;top:15%;right:8%;"></div>
+    <div class="decor-circle" style="width:120px;height:120px;bottom:25%;left:5%;"></div>
+  </div>
+  <div class="container">
+    <div class="section-header">
+      <div class="label">About Us</div>
+      <h2>学校概况</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-image">
+        <img src="images/about-campus.jpg" alt="校园全景" style="width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/3;" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="placeholder-img" style="display:none;">校园全景（放入照片即可替换）</div>
+      </div>
+      <div class="about-text">
+        <h3>敦睦树人 &ensp; 不负韶华</h3>
+        <p>江苏省西亭高级中学（简称"省亭中"）创办于<strong>1952年</strong>，是建国后苏北行署批准建立的第一所县立中学，首任校长由时任南通县县长赵洪程兼任。学校位于江苏省南通市通州区兴东街道解放北路60号，占地<strong>180余亩</strong>，建筑面积<strong>12万平方米</strong>，绿化覆盖率近<strong>50%</strong>，是一所环境优美、设施先进的全寄宿制现代化高中。</p>
+        <p>学校现为<strong>国家级示范高中、江苏省首批四星级普通高中、江苏省重点高中</strong>。现任校长为<strong>周岗</strong>。学校以"敦睦"为校训，秉承"一切为了学生，一切为了未来"的办学理念，致力培养具有家国情怀和全面发展的新时代优秀人才。</p>
+        <div class="about-stats">
+          <div class="stat-item">
+            <div class="stat-num">70+</div>
+            <div class="stat-label">年办学历史</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">~4000</div>
+            <div class="stat-label">在校学生</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">269</div>
+            <div class="stat-label">专任教师</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">180亩</div>
+            <div class="stat-label">校园面积</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- History Timeline -->
+<section class="section history" id="history" style="position:relative;overflow:hidden;">
+  <div class="section-bg-decor" style="inset:0;">
+    <div class="decor-circle" style="width:300px;height:300px;top:-80px;right:-80px;border-color:rgba(139,26,26,0.08);"></div>
+    <div class="decor-circle" style="width:180px;height:180px;bottom:10%;left:-60px;border-color:rgba(197,165,90,0.1);"></div>
+  </div>
+  <div class="container">
+    <div class="section-header">
+      <div class="label">History</div>
+      <h2>历史沿革</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="year">1952</div>
+          <p>苏北行署批准建立第一所县立中学，定名"南通县初级中学"，校址设于原双楼乡蛤蟆村邢家庄，首任校长由县长赵洪程兼任。年末更名为"南通县澜平初级中学"。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="year">1958</div>
+          <p>增设高中部，改名为"南通县西亭中学"，成为当时南通县四所完全中学之一。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="year">1993</div>
+          <p>更名为"通州市西亭中学"。在省内率先试行"两权分离，国有民营"办学体制改革，成功经验被省教委命名为<strong>"西亭模式"</strong>。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="year">1995</div>
+          <p>升格为<strong>江苏省重点中学</strong>，成为全省第100所重点中学。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="year">2001</div>
+          <p>通过<strong>国家级示范高中</strong>验收，办学水平跻身全国先进行列。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="year">2003–2004</div>
+          <p>正式更名为"<strong>江苏省西亭高级中学</strong>"，转评为<strong>江苏省首批四星级普通高中</strong>。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="year">2024</div>
+          <p>再次通过省教育厅组织的四星复审评估，办学质量持续获得高度认可。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="year">2025</div>
+          <p>入选<strong>第二批全国中小学科学教育实验校</strong>推荐名单，科学教育特色迈向全国平台。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="section features" id="features">
+  <div class="container">
+    <div class="section-header">
+      <div class="label">Features</div>
+      <h2>办学特色</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔬</div>
+        <h4>科学教育</h4>
+        <p>依托省级科学实践活动课程基地，累计600余人次参与科技竞赛，13人次获国家级大奖，200余人次获省级一等奖。被评为"江苏省科学教育综合示范校"，2025年入选全国科学教育实验校。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📚</div>
+        <h4>优质教学</h4>
+        <p>高考成绩连年突破，985、211等名校录取人数逐年攀升。2019年高考本一上线率增幅列南通大市第一。8位同学录取空军航空大学和海军航空大学，3次获评"东部战区空军招飞先进单位"。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏛️</div>
+        <h4>"西亭模式"</h4>
+        <p>1993年率先试行所有权与办学权"两权分离"体制改革，成功经验被省教委命名为"西亭模式"，在全省乃至全国产生广泛影响。《人民日报》盛赞："西亭中学把好学校办到了老百姓家门口。"</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👨‍🏫</div>
+        <h4>雄厚师资</h4>
+        <p>专任教师269人，其中硕士学位46人、博士研究生1人；正高级教师2人、高级教师134人；全国优秀教师1人、省特级教师1人；市级名优教师42人。被评为南通市首批教师发展示范校。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h4>绿色德育</h4>
+        <p>实行"全员育人导师制"，实施"敦睦青年成长工程"品格提升项目。坚持"三全育人"和"五育并举"，培养具有敦睦气质、身心健康、人格健全的优秀学子。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏅</div>
+        <h4>体艺并进</h4>
+        <p>全国青少年校园足球特色学校，校田径队、篮球队多次在省市级比赛中取得优异成绩。设有美术、音乐、书法等特长班，学生综合素质全面发展。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Culture - Zhang Jian -->
+<section class="section culture" id="culture" style="position:relative;overflow:hidden;">
+  <div class="section-bg-decor" style="inset:0;">
+    <div class="decor-blob" style="width:350px;height:350px;background:#8B1A1A;top:50%;right:-120px;opacity:0.04;border-radius:40% 60% 55% 45%;filter:blur(100px);"></div>
+    <div class="decor-blob" style="width:300px;height:300px;background:#C5A55A;bottom:-80px;left:-80px;opacity:0.04;border-radius:60% 40% 45% 55%;filter:blur(80px);"></div>
+  </div>
+  <div class="container">
+    <div class="section-header">
+      <div class="label">Dunmu Culture</div>
+      <h2>敦睦文化</h2>
+      <div class="divider"></div>
+      <p style="text-align:center; color:var(--text-light); max-width:700px; margin:20px auto 0;">
+        学校深入挖掘与清末状元<strong>张謇</strong>的历史渊源。张謇祖居西亭，其张公馆高悬"敦睦堂"匾额，校训"敦睦"即源于此。
+      </p>
+    </div>
+    <div class="culture-grid">
+      <div class="culture-card">
+        <h4><span class="ico">📖</span> 校训 · 敦睦</h4>
+        <p>"敦睦"二字承载着张謇家族文化的精神内核，其内涵为：<br>
+        <strong>厚德、敏行、虚怀、友善、同心、齐家</strong><br>
+        激励一代代亭中学子修身立德、奋发向上。</p>
+      </div>
+      <div class="culture-card">
+        <h4><span class="ico">🕯️</span> 教风 · 身居台角，光照四方</h4>
+        <p>此句为张謇先生在西亭吟诵的诗句，体现了"位卑未敢忘忧国"的教育情怀。亭中教师以此为铭，坚守三尺讲台，照亮学子前程。</p>
+      </div>
+      <div class="culture-card">
+        <h4><span class="ico">🔥</span> 学风 · 若蹉跎又是一日，肯发奋何惧三年</h4>
+        <p>此联语出自张謇老师宋璞斋勉励张謇之语，镌刻于校园之中，时刻提醒学子珍惜时光、奋发图强。</p>
+      </div>
+      <div class="culture-card">
+        <h4><span class="ico">🌟</span> 学校精神 · 天道酬勤，厚德载物</h4>
+        <p>学校建有<strong>敦睦廊</strong>（百米文化长廊）、<strong>张謇塑像</strong>等文化景观，五大景区（扬帆雕塑景区、敦睦廊景区、足印潭景区、思源古迹景区、五秩广场景区）构成独特的校园文化生态。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Achievements -->
+<section class="section achievements" id="achievements" style="position:relative;overflow:hidden;">
+  <div class="section-bg-decor" style="inset:0;">
+    <div class="decor-circle" style="width:250px;height:250px;top:20%;right:-100px;border-color:rgba(197,165,90,0.1);"></div>
+    <div class="decor-circle" style="width:150px;height:150px;bottom:15%;left:5%;border-color:rgba(139,26,26,0.06);"></div>
+  </div>
+  <div class="container">
+    <div class="section-header">
+      <div class="label">Honors</div>
+      <h2>办学成果</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="achi-grid">
+      <div class="achi-card">
+        <div class="achi-icon">🏆</div>
+        <div>
+          <h4>国家级示范高中</h4>
+          <p>2001年通过国家级示范高中验收，办学水平跻身全国先进行列。</p>
+        </div>
+      </div>
+      <div class="achi-card">
+        <div class="achi-icon">⭐</div>
+        <div>
+          <h4>江苏省四星级高中</h4>
+          <p>2004年转评为江苏省首批四星级普通高中，2024年再次通过四星复审。</p>
+        </div>
+      </div>
+      <div class="achi-card">
+        <div class="achi-icon">🎓</div>
+        <div>
+          <h4>高考成绩斐然</h4>
+          <p>高考成绩连年突破，本一上线率稳居南通市前列，2019年增幅列南通大市第一。8位同学被空军/海军航空大学录取。</p>
+        </div>
+      </div>
+      <div class="achi-card">
+        <div class="achi-icon">🔬</div>
+        <div>
+          <h4>全国科学教育实验校</h4>
+          <p>2025年入选第二批全国中小学科学教育实验校。省科学教育综合示范校、省物理教学研究基地学校。</p>
+        </div>
+      </div>
+      <div class="achi-card">
+        <div class="achi-icon">📜</div>
+        <div>
+          <h4>江苏省文明校园</h4>
+          <p>连续多年获评"江苏省文明校园"、"江苏省文明单位"、"江苏省德育先进学校"等荣誉称号。</p>
+        </div>
+      </div>
+      <div class="achi-card">
+        <div class="achi-icon">🛡️</div>
+        <div>
+          <h4>江苏省平安校园</h4>
+          <p>获评"江苏省平安校园"、"江苏省健康促进学校金奖"、"江苏省园林式单位"等称号。</p>
+        </div>
+      </div>
+      <div class="achi-card">
+        <div class="achi-icon">✈️</div>
+        <div>
+          <h4>空军招飞先进单位</h4>
+          <p>3次被评为"东部战区空军招飞先进单位"，为国家航空航天事业输送优秀人才。</p>
+        </div>
+      </div>
+      <div class="achi-card">
+        <div class="achi-icon">🌐</div>
+        <div>
+          <h4>江苏省智慧校园</h4>
+          <p>被评为"江苏省智慧校园"、"江苏省教科研先进集体"、"南通市特色学校"。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Campus -->
+<section class="section campus" id="campus">
+  <div class="container">
+    <div class="section-header">
+      <div class="label">Campus</div>
+      <h2>校园风光</h2>
+      <div class="divider"></div>
+      <p style="text-align:center; color:var(--text-light); max-width:700px; margin:20px auto 0;">
+        教学区、运动区、生活区合理布局，五大景观景区点缀其间，被誉为<strong>"读书做学问的世外桃源"</strong>。
+      </p>
+    </div>
+    <div class="campus-grid">
+      <div class="campus-item">
+        <img src="images/campus-01-aerial.jpg" alt="校园全景鸟瞰" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+        <div class="fallback">校园鸟瞰（放入照片即可替换）</div>
+        <div class="overlay"><span>校园全景鸟瞰</span></div>
+      </div>
+      <div class="campus-item">
+        <img src="images/campus-02-sculpture.jpg" alt="扬帆雕塑" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+        <div class="fallback">扬帆雕塑（放入照片即可替换）</div>
+        <div class="overlay"><span>扬帆雕塑景区</span></div>
+      </div>
+      <div class="campus-item">
+        <img src="images/campus-03-teaching.jpg" alt="教学楼" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+        <div class="fallback">教学楼（放入照片即可替换）</div>
+        <div class="overlay"><span>现代化教学楼</span></div>
+      </div>
+      <div class="campus-item">
+        <img src="images/campus-04-dunmu.jpg" alt="敦睦廊" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+        <div class="fallback">敦睦廊（放入照片即可替换）</div>
+        <div class="overlay"><span>百米敦睦廊</span></div>
+      </div>
+      <div class="campus-item">
+        <img src="images/campus-05-pond.jpg" alt="足印潭" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+        <div class="fallback">足印潭（放入照片即可替换）</div>
+        <div class="overlay"><span>足印潭景区</span></div>
+      </div>
+      <div class="campus-item">
+        <img src="images/campus-06-sports.jpg" alt="运动场" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+        <div class="fallback">运动场（放入照片即可替换）</div>
+        <div class="overlay"><span>运动场</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- News -->
+<section class="section news" id="news">
+  <div class="container">
+    <div class="section-header">
+      <div class="label">News</div>
+      <h2>校园动态</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="news-list">
+      <a href="#" class="news-item">
+        <div class="news-date">
+          <div class="day">23</div>
+          <div class="month">2026.05</div>
+        </div>
+        <div class="news-body">
+          <h4>西亭中学2026届高三年级成人仪式隆重举行</h4>
+          <p>全体高三学子在师长见证下庄严宣誓，以青春之名奔赴高考战场。</p>
+        </div>
+        <span class="news-arrow">→</span>
+      </a>
+      <a href="#" class="news-item">
+        <div class="news-date">
+          <div class="day">15</div>
+          <div class="month">2026.05</div>
+        </div>
+        <div class="news-body">
+          <h4>我校科创团队在省级青少年科技创新大赛中斩获佳绩</h4>
+          <p>学生作品"智能校园环境监测系统"荣获省一等奖，展现亭中学子科创实力。</p>
+        </div>
+        <span class="news-arrow">→</span>
+      </a>
+      <a href="#" class="news-item">
+        <div class="news-date">
+          <div class="day">30</div>
+          <div class="month">2026.04</div>
+        </div>
+        <div class="news-body">
+          <h4>"敦睦青年成长工程"阶段性成果汇报会圆满举行</h4>
+          <p>全员育人导师制深入推进，品格提升项目获专家组高度评价。</p>
+        </div>
+        <span class="news-arrow">→</span>
+      </a>
+      <a href="#" class="news-item">
+        <div class="news-date">
+          <div class="day">22</div>
+          <div class="month">2026.04</div>
+        </div>
+        <div class="news-body">
+          <h4>全国中小学科学教育实验校建设推进会在我校召开</h4>
+          <p>省教育厅领导及兄弟学校代表齐聚亭中，共商科学教育发展大计。</p>
+        </div>
+        <span class="news-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Enrollment -->
+<section class="enroll" id="enroll">
+  <div class="enroll-glow"></div>
+  <div class="enroll-content">
+    <h2>欢迎学子报考本校</h2>
+    <p class="enroll-subtitle">敦睦树人，不负韶华 —— 西亭中学期待你的加入</p>
+    <div class="enroll-features">
+      <div class="enroll-feature">
+        <div class="ef-icon">📚</div>
+        <h4>优质教育</h4>
+        <p>国家级示范高中，高考成绩连年突破</p>
+      </div>
+      <div class="enroll-feature">
+        <div class="ef-icon">🔬</div>
+        <h4>科学特色</h4>
+        <p>全国科学教育实验校，省级课程基地</p>
+      </div>
+      <div class="enroll-feature">
+        <div class="ef-icon">🌳</div>
+        <h4>优美环境</h4>
+        <p>180亩花园式校园，全寄宿制管理</p>
+      </div>
+      <div class="enroll-feature">
+        <div class="ef-icon">🎓</div>
+        <h4>雄厚师资</h4>
+        <p>269名专任教师，省特级教师领衔</p>
+      </div>
+    </div>
+    <div class="enroll-contact">
+      <span>📞 招生咨询：0513-86534035</span>
+      <span>📧 邮箱：jsxtzx@126.com</span>
+      <span>📍 地址：南通市通州区兴东街道解放北路60号</span>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>江苏省西亭高级中学</h3>
+      <p>
+        地址：江苏省南通市通州区兴东街道解放北路60号<br>
+        邮编：226301<br>
+        电话：0513-86534035<br>
+        邮箱：jsxtzx@126.com<br>
+        校长：周岗
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>快速导航</h4>
+      <ul>
+        <li><a href="#about">学校概况</a></li>
+        <li><a href="#history">历史沿革</a></li>
+        <li><a href="#features">办学特色</a></li>
+        <li><a href="#culture">敦睦文化</a></li>
+        <li><a href="#achievements">办学成果</a></li>
+        <li><a href="#campus">校园风光</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>教学资源</h4>
+      <ul>
+        <li><a href="#">智慧校园平台</a></li>
+        <li><a href="#">省级课程基地</a></li>
+        <li><a href="#">在线教学资源库</a></li>
+        <li><a href="#">科学实践活动中心</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>联系我们</h4>
+      <ul>
+        <li><a href="#">校长信箱</a></li>
+        <li><a href="#">招生咨询</a></li>
+        <li><a href="#">家长学校</a></li>
+        <li><a href="#">校友之家</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 江苏省西亭高级中学 版权所有 &nbsp;|&nbsp; 苏ICP备XXXXXXXX号 &nbsp;|&nbsp; 校训：敦睦
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button class="back-top" id="backTop" aria-label="返回顶部">↑</button>
+
+<script>
+  // Splash modal
+  (function() {
+    var closed = sessionStorage.getItem('splashClosed');
+    if (closed) {
+      document.getElementById('splashOverlay').style.display = 'none';
+      return;
+    }
+    document.getElementById('splashClose').addEventListener('click', function() {
+      var overlay = document.getElementById('splashOverlay');
+      overlay.classList.add('closing');
+      sessionStorage.setItem('splashClosed', '1');
+      setTimeout(function() {
+        overlay.style.display = 'none';
+      }, 400);
+    });
+  })();
+
+  const navbar = document.getElementById('navbar');
+  const backTop = document.getElementById('backTop');
+
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY > 80;
+    navbar.classList.toggle('scrolled', scrolled);
+    backTop.classList.toggle('visible', scrolled);
+  });
+
+  backTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.feature-card, .achi-card, .news-item, .campus-item, .culture-card, .timeline-content').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'all 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
